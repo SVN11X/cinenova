@@ -1,0 +1,12 @@
+{
+  "name": "cinenova-studio-checks",
+  "private": true,
+  "version": "6.0.0",
+  "description": "Quality checks for CineNova's dependency-free PWA",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "lint": "node --check app.js && node --check core/engine.js && node --check core/studio.js && node --check core/playback.js && node --check core/player-ui.js && node --check sw.js && node --check worker/index.js",
+    "check": "npm run lint && npm test"
+  },
+  "engines": { "node": ">=20" }
+}

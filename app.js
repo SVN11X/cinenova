@@ -124,9 +124,10 @@
   // Las solicitudes de una vista cerrada se cancelan para evitar resultados atrasados.
   const apiCache = new Map();
   async function api(endpoint, params = {}, signal) {
-    if (!config.tmdbApiKey) throw new Error("catalog-unavailable");
+    if (!config.tmdbApiKey && !config.apiBase) throw new Error("catalog-unavailable");
     const url = new URL(`${config.apiBase || "https://api.themoviedb.org/3"}${endpoint}`);
-    const query = { api_key: config.tmdbApiKey, language: config.language || "es-MX", ...params };
+    const query = { language: config.language || "es-MX", ...params };
+    if (config.tmdbApiKey) query.api_key = config.tmdbApiKey;
     Object.keys(query).sort().forEach((key) => { if (query[key] !== undefined && query[key] !== "") url.searchParams.set(key, query[key]); });
     const cacheKey = url.toString();
     const cached = apiCache.get(cacheKey);

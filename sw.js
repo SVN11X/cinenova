@@ -1,6 +1,6 @@
 /* Actualizar VERSION al publicar una nueva versión del frontend. */
-const VERSION = "cinenova-static-v4-ux";
-const ASSETS = ["./", "./index.html", "./styles.css?v=4", "./app.js?v=4", "./config.js?v=4", "./manifest.json", "./icon.png"];
+const VERSION = "cinenova-static-v6-captions";
+const ASSETS = ["./", "./index.html", "./styles.css?v=6", "./premium.css?v=6", "./app.js?v=6", "./config.js?v=6", "./core/engine.js?v=6", "./core/studio.js?v=6", "./core/playback.js?v=6", "./core/player-ui.js?v=6", "./manifest.json", "./icon.png"];
 const SCOPE = new URL("./", self.location.href);
 const ASSET_PATHS = new Set(ASSETS.map((path) => new URL(path, SCOPE).pathname));
 

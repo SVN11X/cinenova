@@ -1,0 +1,8 @@
+name = "cinenova-tmdb"
+main = "index.js"
+compatibility_date = "2026-11-04"
+
+[vars]
+# Replace with your actual GitHub Pages site OR custom domain, comma-separated.
+ALLOWED_ORIGINS = "https://svn11x.github.io"
+# Set TMDB_READ_TOKEN with: npx wrangler secret put TMDB_READ_TOKEN

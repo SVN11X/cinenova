@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "movie:123": [
+      {
+        "label": "Fuente oficial 1080p",
+        "url": "https://media.example.org/authorized/movie-123.mp4",
+        "type": "video/mp4",
+        "captions": [
+          { "lang": "es", "label": "Español", "url": "https://media.example.org/captions/movie-123.es.vtt" },
+          { "lang": "en", "label": "English", "url": "https://media.example.org/captions/movie-123.en.srt", "format": "srt" }
+        ]
+      }
+    ],
+    "tv:456:1:1": [
+      {
+        "label": "Episodio 1 · Fuente oficial",
+        "url": "https://media.example.org/authorized/series-456-s1e1.mp4",
+        "type": "video/mp4",
+        "captions": []
+      }
+    ]
+  }
+}
