@@ -58,8 +58,8 @@ Los videos y pistas solo estarán disponibles cuando se hayan configurado URLs a
 
 `config.js` no lleva ninguna clave. La página consulta el Worker de Cloudflare (`worker/index.js`), y el token es un secreto de Cloudflare.
 
-1. En https://www.themoviedb.org/settings/api, regenera la clave. La anterior quedó en el historial de Git, así que ocultarla no basta.
-2. Desde la carpeta del repositorio, ejecuta `powershell -ExecutionPolicy Bypass -File worker\publish.ps1` y pega el *API Read Access Token*.
+1. Desde la carpeta del repositorio, ejecuta `powershell -ExecutionPolicy Bypass -File worker\publish.ps1` y pega el *API Read Access Token* de https://www.themoviedb.org/settings/api.
+2. Con la página nueva publicada, regenera la clave en TMDB. La anterior quedó en el historial de Git, así que ocultarla no basta. Hacerlo antes deja la web sin catálogo. Si el token largo también cambia, repite el paso 1.
 3. `tests/secrets.test.cjs` falla en cada push si una clave vuelve a un archivo publicado.
 
 Este Worker es un gateway público **solo para metadatos permitidos**: no actúa como protección antiabuso absoluta, ni como proxy de reproducción, ni como herramienta para eludir firewalls. Para producción pública con mucho tráfico se recomienda añadir rate limiting y reglas WAF de Cloudflare.
