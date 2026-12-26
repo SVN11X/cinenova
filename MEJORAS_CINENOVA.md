@@ -54,15 +54,13 @@ Pistas disponibles de subtítulos: español y/o inglés (o idiomas adicionales s
 
 Los videos y pistas solo estarán disponibles cuando se hayan configurado URLs autorizadas y válidas. **No se promete que todas las películas tengan video o subtítulos**, ni se altera la configuración anterior de reproducción externa. No se incorporan proxies para eludir bloqueos ni scrapers de contenido sin autorización.
 
-## Opcional: proteger la credencial de TMDB
+## La credencial de TMDB está fuera de la página
 
-**Importante**: `config.js` original contiene una API key pública. El parche no puede revocarla ni sustituirla en TMDB automáticamente. Para dejar de exponerla:
+`config.js` no lleva ninguna clave. La página consulta el Worker de Cloudflare (`worker/index.js`), y el token es un secreto de Cloudflare.
 
-1. Crea un *TMDB API Read Access Token* y despliega el Worker (`worker/index.js`) desde tu cuenta de Cloudflare.
-2. Copia `worker/wrangler.toml.example` a `worker/wrangler.toml` y configura `ALLOWED_ORIGINS` con el origen real de la página, por ejemplo `https://svn11x.github.io`. Si usas un dominio personalizado, añade ese origen.
-3. Dentro de `worker`, ejecuta `npx wrangler login`, `npx wrangler secret put TMDB_READ_TOKEN` y `npx wrangler deploy`.
-4. Copia y adapta `worker/config.worker.example.js` a `config.js`, colocando la URL real de tu Worker en `apiBase`. Debe terminar en `/api`.
-5. **Rota o revoca la key v3 ya publicada** en tu cuenta de TMDB. Revisa las condiciones de uso y límites de TMDB. El token no debe subirse a Git.
+1. En https://www.themoviedb.org/settings/api, regenera la clave. La anterior quedó en el historial de Git, así que ocultarla no basta.
+2. Desde la carpeta del repositorio, ejecuta `powershell -ExecutionPolicy Bypass -File worker\publish.ps1` y pega el *API Read Access Token*.
+3. `tests/secrets.test.cjs` falla en cada push si una clave vuelve a un archivo publicado.
 
 Este Worker es un gateway público **solo para metadatos permitidos**: no actúa como protección antiabuso absoluta, ni como proxy de reproducción, ni como herramienta para eludir firewalls. Para producción pública con mucho tráfico se recomienda añadir rate limiting y reglas WAF de Cloudflare.
 

@@ -1,6 +1,6 @@
 /* Actualizar VERSION al publicar una nueva versión del frontend. */
-const VERSION = "cinenova-static-v7-layouts";
-const ASSETS = ["./", "./index.html", "./styles.css?v=7", "./premium.css?v=7", "./layouts.css?v=7", "./core/effects.js?v=7", "./app.js?v=7", "./config.js?v=7", "./core/engine.js?v=7", "./core/studio.js?v=7", "./core/playback.js?v=7", "./core/player-ui.js?v=7", "./manifest.json", "./icon.png"];
+const VERSION = "cinenova-static-v8-private-key";
+const ASSETS = ["./", "./index.html", "./styles.css?v=8", "./premium.css?v=8", "./layouts.css?v=8", "./core/effects.js?v=8", "./app.js?v=8", "./config.js?v=8", "./core/engine.js?v=8", "./core/studio.js?v=8", "./core/playback.js?v=8", "./core/player-ui.js?v=8", "./manifest.json", "./icon.png"];
 const SCOPE = new URL("./", self.location.href);
 const ASSET_PATHS = new Set(ASSETS.map((path) => new URL(path, SCOPE).pathname));
 
