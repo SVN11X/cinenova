@@ -39,3 +39,11 @@ test('Provider rendering rules group availability types only', () => {
   assert.equal(e.safeHttps('javascript:alert(1)', ['themoviedb.org']), '');
   assert.equal(e.safeHttps('https://themoviedb.org/movie/1', ['themoviedb.org']).includes('themoviedb.org'), true);
 });
+test('The release label reads the date without a time zone shift', () => {
+  assert.match(e.releaseLabel('2027-01-01'), /^Estreno: 0?1 de enero de 2027$/);
+  for (const bad of ['', undefined, '2027', '2027-99-99']) assert.equal(e.releaseLabel(bad), 'Fecha por confirmar');
+});
+test('The bento cells fill every row at two and at five columns', () => {
+  const cells = columns => (columns === 2 ? 2 : 4) + e.BENTO_SIZE - 1;
+  for (const columns of [2, 5]) assert.equal(cells(columns) % columns, 0);
+});
