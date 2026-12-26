@@ -11,14 +11,16 @@
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://image.tmdb.org">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="premium.css?v=6">
-  <script src="config.js?v=6" defer></script>
-  <script src="app.js?v=6" defer></script>
-  <script src="core/engine.js?v=6" defer></script>
-  <script src="core/studio.js?v=6" defer></script>
-  <script src="core/playback.js?v=6" defer></script>
-  <script src="core/player-ui.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="premium.css?v=7">
+  <link rel="stylesheet" href="layouts.css?v=7">
+  <script src="config.js?v=7" defer></script>
+  <script src="core/effects.js?v=7" defer></script>
+  <script src="app.js?v=7" defer></script>
+  <script src="core/engine.js?v=7" defer></script>
+  <script src="core/studio.js?v=7" defer></script>
+  <script src="core/playback.js?v=7" defer></script>
+  <script src="core/player-ui.js?v=7" defer></script>
 </head>
 <body>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,7 +69,7 @@
     </header>
     <div id="offline-banner" class="offline-banner" role="status" hidden><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Estás sin conexión. Tus listas siguen disponibles; el catálogo y el video necesitan internet.</div>
     <main id="main-content" tabindex="-1">
-      <section class="hero page-width" id="hero" aria-labelledby="hero-title" aria-busy="true">
+      <section class="hero" id="hero" aria-labelledby="hero-title" aria-busy="true">
         <div class="hero-art"><img id="hero-image" alt="" fetchpriority="high" hidden></div>
         <div class="hero-shade"></div>
         <div class="hero-content">
@@ -76,7 +78,7 @@
           <h1 id="hero-title">Tu próxima historia<br>empieza aquí.</h1>
           <p id="hero-description">Descubre películas y series para cada momento. Encuentra algo que te guste y guárdalo para después.</p>
           <div class="hero-actions">
-            <button class="button primary" id="hero-play" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Ver ahora</button>
+            <button class="button primary" id="hero-play" data-magnetic disabled><span class="button-face"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Ver ahora</span></button>
             <button class="button secondary" id="hero-info" disabled><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Más información</button>
             <button class="button secondary" id="hero-retry" hidden><svg class="icon" aria-hidden="true"><use href="#i-retry"/></svg>Reintentar</button>
           </div>
@@ -94,7 +96,7 @@
       <a href="#inicio" data-view="home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Inicio</span></a>
       <a href="#peliculas" data-view="movie"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg><span>Películas</span></a>
       <a href="#series" data-view="tv"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg><span>Series</span></a>
-      <a href="#mi-lista" data-view="list"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Mi lista</span></a>
+      <a href="#mi-lista" data-view="list"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Mi lista</span><span class="list-count" data-list-count hidden>0</span></a>
     </nav>
   </div>
   <dialog id="menu-dialog" class="menu-dialog" aria-labelledby="menu-title">

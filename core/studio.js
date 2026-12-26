@@ -67,7 +67,7 @@
     const homeCTA = document.createElement('section');
     homeCTA.className = 'studio-feature page-width';
     homeCTA.id = 'studio-feature';
-    homeCTA.innerHTML = `<div><p class="studio-kicker">CINENOVA · DISCOVERY LAB</p><h2>La próxima obsesión <em>no se busca.</em> Se descubre.</h2><p>Explora por época, género, puntuación e idioma. Encuentra películas y series que realmente encajan contigo.</p></div><button type="button" class="button studio-feature-button" id="studio-feature-open">Entrar al explorador <span aria-hidden="true">↗</span></button>`;
+    homeCTA.innerHTML = `<div><p class="studio-kicker">CINENOVA · DISCOVERY LAB</p><h2>La próxima obsesión <em>no se busca.</em> Se descubre.</h2><p>Explora por época, género, puntuación e idioma. Encuentra películas y series que realmente encajan contigo.</p><button type="button" class="button studio-feature-button" id="studio-feature-open">Entrar al explorador <span aria-hidden="true">↗</span></button></div><div class="studio-feature-art" id="studio-feature-art" aria-hidden="true"></div>`;
     document.querySelector('#discover-bar').after(homeCTA);
     const picks = document.createElement('section');
     picks.id = 'studio-picks'; picks.className = 'page-width section studio-picks'; picks.hidden = true;
@@ -125,6 +125,7 @@
     return `<article class="studio-result-card"><a class="studio-result-link" href="#${item._type}-${item.id}" aria-label="Ver ficha de ${esc(title)}"><div class="studio-poster">${imgTag(item.poster_path, title)}<span class="studio-poster-rating">★ ${esc(rating)}</span></div><div class="studio-card-copy"><strong title="${esc(title)}">${esc(title)}</strong><span>${item._type === 'tv' ? 'SERIE' : 'PELÍCULA'}${year ? ` · ${esc(year)}` : ''}</span></div></a></article>`;
   }
   function setStatus(message) { $('studio-status').textContent = message; }
+  function setCount(message) { if (window.CineNovaEffects) window.CineNovaEffects.odometer($('studio-status'), message); else setStatus(message); }
   async function loadGenres() {
     const type = $('studio-type').value, select = $('studio-genre');
     const saved = select.value;
@@ -160,7 +161,7 @@
       if (!append) target.innerHTML = cards || '<p class="studio-empty">No encontramos resultados. Prueba con otros filtros.</p>';
       else target.insertAdjacentHTML('beforeend', cards);
       button.hidden = page >= totalPages || !cards;
-      setStatus(`${Number(data.total_results || 0).toLocaleString('es-CL')} títulos encontrados · página ${page} de ${totalPages}`);
+      setCount(`${Number(data.total_results || 0).toLocaleString('es-CL')} títulos encontrados · página ${page} de ${totalPages}`);
       if (!append) setStored(settingsKey, JSON.stringify(filters));
     } catch (error) {
       if (discoveryAbort.signal.aborted) return;
@@ -195,6 +196,23 @@
       if (!pickAbort.signal.aborted && generation === pickVersion) section.querySelector('.studio-pick-row').textContent = 'No se pudieron cargar sugerencias por ahora.';
     }
   }
+  // Decorative side of the split screen. Without a connection the text keeps the whole width.
+  async function renderFeatureArt() {
+    try {
+      const { path, params } = core.discoverParams({ type:'movie', sort:'popularity.desc', rating:7.5 }, 1);
+      const data = await request(path, Object.fromEntries(params));
+      const posters = (data.results || []).map(item => img(item.poster_path)).filter(Boolean).slice(0, 3);
+      if (posters.length < 3) return;
+      $('studio-feature-art').innerHTML = posters.map(url => `<img src="${esc(url)}" alt="" loading="lazy" decoding="async" width="342" height="513">`).join('');
+      $('studio-feature').classList.add('has-art');
+    } catch { /* The section works without images. */ }
+  }
+  function leadCard(raw) {
+    const item = core.cleanItem(raw);
+    if (!item) return '';
+    const title = item.title || 'Título sin nombre';
+    return `<article class="studio-result-card bento-lead"><a class="studio-result-link" href="#movie-${item.id}" aria-label="Ver ficha de ${esc(title)}"><div class="studio-poster"><img src="${esc(img(item.poster_path, 'w780'))}" alt="" loading="lazy" decoding="async"></div><div class="studio-card-copy"><span>${esc(core.releaseLabel(item.release_date))}</span><strong>${esc(title)}</strong>${item.overview ? `<p>${esc(item.overview)}</p>` : ''}</div></a></article>`;
+  }
   async function renderRadar() {
     const section = $('studio-radar');
     const home = !location.hash || /^#inicio(?:\?|$)/.test(location.hash);
@@ -208,8 +226,11 @@
       const data = await request('/movie/upcoming', { region: region(), page:1 }, signal);
       if (signal.aborted) return;
       const row = section.querySelector('.studio-pick-row');
-      const cards = (data.results || []).filter(item => item.release_date && item.poster_path).slice(0, 10).map(item => formatCard({ ...item, _type:'movie' })).join('');
+      const items = (data.results || []).filter(item => item.release_date && core.cleanItem(item)?.poster_path).slice(0, 10);
+      const bento = items.length >= core.BENTO_SIZE;
+      const cards = (bento ? items.slice(0, core.BENTO_SIZE) : items).map((item, index) => bento && !index ? leadCard({ ...item, _type:'movie' }) : formatCard({ ...item, _type:'movie' })).join('');
       row.removeAttribute('role');
+      row.classList.toggle('bento', bento);
       row.innerHTML = cards || '<p>Por ahora no hay estrenos registrados para esta región.</p>';
     } catch {
       if (!signal.aborted) section.querySelector('.studio-pick-row').textContent = 'El calendario no está disponible en este momento.';
@@ -326,4 +347,5 @@
   attachEvents();
   renderPicks();
   renderRadar();
+  renderFeatureArt();
 })();

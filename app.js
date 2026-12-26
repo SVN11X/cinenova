@@ -252,12 +252,12 @@
     const duration = item._type === "tv" ? item.number_of_seasons ? `${item.number_of_seasons} ${item.number_of_seasons === 1 ? "temporada" : "temporadas"}` : "" : formatTime(item.runtime);
     return `<span class="meta-label">${item._type === "tv" ? "SERIE" : "PELÍCULA"}</span>${yearOf(item) ? `<span>${esc(yearOf(item))}</span>` : ""}${rating}${duration ? `<span>${esc(duration)}</span>` : ""}`;
   }
-  function selectFeatured(index) {
+  function selectFeatured(index, animate = false) {
     featuredIndex = index;
     const item = featured[index];
     if (!item) return;
     setImage($("hero-image"), item.backdrop_path);
-    $("hero-title").textContent = titleOf(item);
+    if (animate) window.CineNovaEffects?.letters($("hero-title"), titleOf(item)); else $("hero-title").textContent = titleOf(item);
     $("hero-meta").innerHTML = metaHTML(item);
     $("hero-description").textContent = item.overview || "Una nueva historia por descubrir. Conoce la ficha y guárdala en tu lista.";
     $("hero-play").disabled = false; $("hero-info").disabled = false;
@@ -740,13 +740,17 @@
     if (target.dataset.view) { event.preventDefault(); closeDialog($("menu-dialog")); navigate(target.dataset.view); return; }
     if (target.hasAttribute("data-route")) { event.preventDefault(); const route = parseRoute(target.getAttribute("href")); navigate(route.view, route); return; }
     if (target.dataset.detail) { event.preventDefault(); const item = itemRegistry.get(target.dataset.detail); if (item) openDetails(item, { play: target.dataset.play === "true" }); return; }
-    if (target.dataset.favorite) { toggleFavorite(itemRegistry.get(target.dataset.favorite)); return; }
+    if (target.dataset.favorite) {
+      const item = itemRegistry.get(target.dataset.favorite);
+      if (!isFavorite(item)) window.CineNovaEffects?.flyToList(target.closest(".media-card")?.querySelector(".poster img"));
+      toggleFavorite(item); return;
+    }
     if (target.dataset.removeHistory) { removeHistory(itemRegistry.get(target.dataset.removeHistory)); return; }
     if (target.dataset.closeDialog) { if (target.dataset.closeDialog === "details-dialog") closeDetails(); else closeDialog($(target.dataset.closeDialog)); return; }
     if (target.hasAttribute("data-genre")) { closeDialog($("menu-dialog")); if (state.view !== "home" || target.dataset.genre) navigate(state.view === "tv" ? "tv" : "movie", { genre: target.dataset.genre }); return; }
     if (target.dataset.filter) { navigate(state.view, { ...state, filter: target.dataset.filter }); return; }
     if (target.dataset.scroll) { $(target.dataset.target)?.scrollBy({ left: Number(target.dataset.scroll) * $(target.dataset.target).clientWidth * .85, behavior: "smooth" }); return; }
-    if (target.dataset.featured !== undefined) { selectFeatured(Number(target.dataset.featured)); return; }
+    if (target.dataset.featured !== undefined) { selectFeatured(Number(target.dataset.featured), true); $("hero-pagination").children[featuredIndex]?.focus({ preventScroll: true }); return; }
     if (target.dataset.episode) { startPlayer(selectedSeason, Number(target.dataset.episode)); return; }
     if (target.dataset.profile) { if (manageMode) openProfileEditor(target.dataset.profile); else selectProfile(target.dataset.profile); return; }
     if (target.dataset.color && COLORS.some((c) => c.value === target.dataset.color)) { editorColor = target.dataset.color; colorChanged = true; renderColors(); document.querySelector(`[data-color="${editorColor}"]`).focus(); return; }

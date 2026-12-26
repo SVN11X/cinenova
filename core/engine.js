@@ -28,6 +28,12 @@
     try { const parsed = new URL(url); return parsed.protocol === 'https:' && parsed.href.length <= 500 ? parsed.href : ''; }
     catch { return ''; }
   }
+  // One double cell and six single ones fill a grid of five columns, and also one of two.
+  const BENTO_SIZE = 7;
+  function releaseLabel(date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || Number.isNaN(Date.parse(date))) return 'Fecha por confirmar';
+    return `Estreno: ${new Intl.DateTimeFormat('es-CL', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }).format(new Date(date))}`;
+  }
   function cleanItem(item) {
     if (!item || typeof item !== 'object' || !validId(item.id) || item.adult || item.media_type === 'person') return null;
     const result = { id: Number(item.id), _type: mediaType(item) };
@@ -126,5 +132,5 @@
     const labels = { flatrate: 'Suscripción', free: 'Gratis', ads: 'Gratis con anuncios', rent: 'Alquiler', buy: 'Compra' };
     return Object.entries(labels).map(([key, title]) => ({ title, providers: (Array.isArray(entry?.[key]) ? entry[key] : []).filter(p => p && validId(p.provider_id) && typeof p.provider_name === 'string').slice(0, 24).map(p => ({ id: Number(p.provider_id), name: safeText(p.provider_name, 90), logo: safePath(p.logo_path) })) })).filter(group => group.providers.length);
   }
-  return { escapeHTML, cleanItem, cleanLibrary, validateBackup, discoverParams, favoriteSignals, watchGroups, safeHttps, safePath, REGIONS, LANGUAGES, mediaKey };
+  return { escapeHTML, BENTO_SIZE, releaseLabel, cleanItem, cleanLibrary, validateBackup, discoverParams, favoriteSignals, watchGroups, safeHttps, safePath, REGIONS, LANGUAGES, mediaKey };
 });

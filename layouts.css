@@ -1,0 +1,60 @@
+/* CineNova: the layout of each home section, and the CSS of core/effects.js. */
+
+/* Full-bleed hero: the still of the film is the page. The text keeps the margin of the rest. */
+.hero { --edge: calc((100% - var(--page)) / 2); margin-top: 0; min-height: clamp(520px, 80svh, 780px); border: 0; border-radius: 0; box-shadow: none; }
+.hero-content { margin-left: var(--edge); padding-inline: 0; }
+.hero-footer { left: var(--edge); right: var(--edge); }
+.hero-shade { background: linear-gradient(90deg, rgba(9,11,18,.94) 0%, rgba(9,11,18,.74) 36%, rgba(9,11,18,.08) 74%), linear-gradient(0deg, var(--bg), transparent 42%); }
+
+/* Split screen: the message and its action on one side, the films it promises on the other. */
+.studio-feature.has-art { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding-block: 0; min-height: 380px; }
+.studio-feature.has-art::after { display: none; }
+.studio-feature-button { margin-top: 26px; }
+.studio-feature.has-art > div:first-child { padding-block: 40px; }
+.studio-feature-art { display: none; }
+.has-art .studio-feature-art { position: relative; display: block; align-self: stretch; }
+.studio-feature-art img { position: absolute; top: 50%; left: 50%; width: min(210px, 42%); height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 14px; box-shadow: 0 18px 44px #0009; }
+.studio-feature-art img:nth-child(1) { transform: translate(-112%, -46%) rotate(-8deg); }
+.studio-feature-art img:nth-child(2) { transform: translate(12%, -46%) rotate(8deg); }
+.studio-feature-art img:nth-child(3) { transform: translate(-50%, -52%); }
+
+/* Bento grid: the next release takes a double cell. */
+.studio-pick-row.bento { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bento-lead { grid-area: span 2 / span 2; }
+.bento-lead .studio-result-link { display: flex; flex-direction: column; height: 100%; }
+.bento-lead .studio-poster { flex: 1; aspect-ratio: auto; min-height: 0; }
+.bento-lead .studio-poster img { position: absolute; inset: 0; }
+.bento-lead .studio-card-copy strong { font-size: clamp(20px, 2vw, 28px); line-height: 1.15; white-space: normal; }
+.bento-lead .studio-card-copy > span { font-size: 13px; letter-spacing: 0; color: var(--gold); }
+.bento-lead .studio-card-copy p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--muted); font-size: 14px; }
+
+/* Effects */
+.button-face { display: inline-flex; align-items: center; gap: inherit; transition: transform .15s ease-out; }
+.fx-word { display: inline-block; white-space: nowrap; }
+.fx-letter { display: inline-block; animation: fx-letter .3s cubic-bezier(.2, 0, 0, 1) backwards; }
+@keyframes fx-letter { from { opacity: 0; transform: translateY(.35em); } }
+.fx-odometer { font-variant-numeric: tabular-nums; }
+.fx-slot { display: inline-block; height: 1.5em; line-height: 1.5; overflow: hidden; vertical-align: bottom; }
+.fx-roll { display: block; transition: transform .6s cubic-bezier(.2, 0, 0, 1); }
+.fx-roll::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; white-space: pre; }
+.fx-flyer { position: fixed; z-index: 60; border-radius: 12px; object-fit: cover; pointer-events: none; }
+.mobile-nav a { position: relative; }
+.mobile-nav .list-count { position: absolute; top: 4px; left: calc(50% + 8px); margin: 0; }
+
+@media (max-width: 760px) {
+  .hero { min-height: clamp(500px, 74svh, 640px); }
+  .hero-content { width: var(--page); }
+  .hero-shade { background: linear-gradient(0deg, var(--bg) 4%, #090b12c9 62%, #090b1233 100%); }
+  .studio-feature.has-art { grid-template-columns: 1fr; gap: 0; }
+  .studio-feature.has-art > div:first-child { padding-block: 27px 0; }
+  .has-art .studio-feature-art { height: 230px; }
+  .studio-feature-art img { width: 120px; }
+  .studio-pick-row.bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento-lead { grid-area: auto / span 2; }
+  .bento-lead .studio-poster { flex: none; aspect-ratio: 1; }
+  .bento-lead .studio-poster img { object-position: top; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-face, .fx-roll { transition: none; }
+  .fx-letter { animation: none; }
+}
