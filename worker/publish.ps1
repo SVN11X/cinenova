@@ -7,7 +7,13 @@ try {
     npx --yes $wrangler deploy
     if ($LASTEXITCODE -ne 0) { throw "No se pudo publicar el Worker. Si pide iniciar sesion: npx $wrangler login" }
     Write-Host "Pega el 'API Read Access Token' de https://www.themoviedb.org/settings/api (no se vera al escribir)."
-    npx --yes $wrangler secret put TMDB_READ_TOKEN
+    do {
+        $typed = Read-Host "Token" -AsSecureString
+        $token = (New-Object System.Net.NetworkCredential("", $typed)).Password.Trim()
+        $valid = $token -match '^eyJ[\w-]+\.[\w-]+\.[\w-]+$'
+        if (-not $valid) { Write-Host "Ese no es el token largo: tiene $($token.Length) caracteres y debe empezar con eyJ. Copialo otra vez. Si Ctrl+V no pega, usa clic derecho." }
+    } until ($valid)
+    $token | npx --yes $wrangler secret put TMDB_READ_TOKEN
     if ($LASTEXITCODE -ne 0) { throw "No se guardo el token." }
     foreach ($try in 1..10) {
         Start-Sleep -Seconds 3

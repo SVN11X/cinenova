@@ -41,5 +41,6 @@ test('The Worker hides the token, answers the site only and allows every path th
     await ask('/movie/popular?api_key=abc');
     assert.ok(!sent.at(-1).url.includes('api_key'));
     assert.equal(sent.at(-1).options.headers.Authorization, 'Bearer secret-for-test');
+    assert.notEqual(sent.at(-1).options.redirect, 'error', 'Cloudflare Workers reject this value');
   } finally { Object.assign(globalThis, before); }
 });

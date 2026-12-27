@@ -50,7 +50,7 @@ export default {
     }
     let upstream;
     try {
-      upstream = await fetch(apiUrl, { headers: { Authorization:`Bearer ${env.TMDB_READ_TOKEN}`, Accept:'application/json' }, redirect:'error' });
+      upstream = await fetch(apiUrl, { headers: { Authorization:`Bearer ${env.TMDB_READ_TOKEN.trim()}`, Accept:'application/json' }, redirect:'manual' });
     } catch { return json({ error:'No se pudo conectar al catálogo' }, 502, cors); }
     const headers = { ...cors, 'cache-control':upstream.ok ? 'public, max-age=300' : 'no-store', 'content-type':'application/json; charset=utf-8', 'x-content-type-options':'nosniff' };
     const response = new Response(upstream.body, { status:upstream.status, headers });
