@@ -1,0 +1,25 @@
+# The content of each image. The style and the icons live in SVN11X/standards. Never edit an SVG by hand.
+# From a clone of standards: python scripts/diagrams.py build --folder ../cinenova/docs/images
+
+diagrams:
+  find:
+    format: steps
+    title: {es: "¿Cómo eliges qué ver?", en: "How do you choose what to watch?"}
+    alt:
+      es: "Exploras el catálogo, guardas un título en tu lista y consultas en qué plataforma está."
+      en: "You explore the catalog, save a title to your list and check which platform has it."
+    cards:
+      - {role: person, icon: search, es: ["Explora", "con filtros"], en: ["Explore", "with filters"]}
+      - {role: work, icon: video, es: ["Guarda", "en tu lista"], en: ["Save", "to your list"]}
+      - {role: ok, icon: approved, es: ["Consulta", "dónde verla"], en: ["Check", "where it is"]}
+
+  how-it-works:
+    format: steps
+    title: {es: "¿De dónde sale cada dato?", en: "Where does each fact come from?"}
+    alt:
+      es: "TMDB entrega los datos, la página los muestra y tu navegador guarda tus perfiles y listas."
+      en: "TMDB provides the data, the page shows it and your browser keeps your profiles and lists."
+    cards:
+      - {role: neutral, icon: database, es: ["TMDB", "fichas e imágenes"], en: ["TMDB", "facts and images"]}
+      - {role: work, icon: web, es: ["La página", "los muestra"], en: ["The page", "shows them"]}
+      - {role: ok, icon: folder, es: ["Tu navegador", "guarda tus listas"], en: ["Your browser", "keeps your lists"]}
